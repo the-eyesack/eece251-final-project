@@ -85,9 +85,11 @@ read_verilog -library xil_defaultlib {
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_10.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_2.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_20.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/lfsr.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux4bit_4to1.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/random_number_capture.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/set_AN.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_driver.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux.v}

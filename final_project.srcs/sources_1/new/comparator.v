@@ -21,7 +21,7 @@
 
 
 module comparator(
-    input [3:0] a, b,
+    input [3:0] a, b,   
     output F
     );
 

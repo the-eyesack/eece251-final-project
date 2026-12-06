@@ -21,7 +21,7 @@
 
 
 module time_mux(
-    input [3:0] a, b, c, d,
+    input [3:0] digit0, digit1, digit2, digit3,
     input clk, rst,
     output wire [1:0] sel,
     output [3:0] sseg_out
@@ -43,7 +43,7 @@ module time_mux(
 
     mux4bit_4to1 mux0 (
         .s(sel),
-        .data_in({d,c,b,a}),
+        .data_in({digit3, digit2, digit1, digit0}),
         .D(sseg_out)
     );
 
