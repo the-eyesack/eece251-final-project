@@ -9,8 +9,8 @@
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
-// Description: 
-// 
+// Description: HANDLES STORAGE OF RECALL ANSWERS 
+//  
 // Dependencies: 
 // 
 // Revision:
@@ -23,6 +23,7 @@
 module page_select(
     input wire [15:0] sw,
     input wire clk,
+    input M,
     input wire [1:0] page_selected,
     output wire [63:0] recall_all_bits_out,
     output wire [15:0] selected_page_out

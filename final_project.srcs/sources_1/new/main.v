@@ -27,10 +27,10 @@ module main(
     output [6:0] sseg,
     output wire [3:0] q,
     output wire [1:0] current_page,
-    output wire s
+    output [2:0] attempts_left_led
     );
 
-    wire u, M, submit_debounced;
+    wire s, M, button_based_update_game_state, clk_driven_update_game_state;
     wire [15:0] generated_values;
     wire [1:0] max_pages;
     wire [63:0] saved_answer_values;
@@ -39,21 +39,18 @@ module main(
     debouncer debouncer0 (
         .clk(clk),
         .PB(next_state_tester),
-        .PB_up(u)
+        .PB_up(button_based_update_game_state)
     );
 
-    debouncer debouncer1 (
-        .clk(clk),
-        .PB(submit_button),
-        .PB_up(submit_debounced)
+    clk_driven_state_update clk_driven_state_updater(
+        .clk (clk),
+        .M (M),
+        .update_game_state(clk_driven_update_game_state)
     );
 
     wire [1:0] memorization_current_page;
 
-    wire update_game_state, submit_in_recall, not_M;
-    not not1 (not_M, M);
-    and and5 (submit_in_recall, submit_debounced, not_M);
-    or or1 (update_game_state, u, submit_in_recall);
+    or or1 (update_game_state, clk_driven_update_game_state, button_based_update_game_state, recall_based_update_game_state);
 
     game_state_register game0 (
         .s (s),
@@ -89,7 +86,9 @@ module main(
         //in
         .next_page_button(next_page_button),
         .max_page(max_pages),
+        .is_not_win_or_lose(is_not_win_or_lose),
         .clk (clk),
+        .M(M),
         //out
         .current_page(current_page)
     );
@@ -101,6 +100,7 @@ module main(
         .sw(sw),
         .clk(clk),
         .page_selected(current_page),
+        .M(M),
         //out
         .recall_all_bits_out(recall_all_bits_out),
         .selected_page_out(recall_selected_page_out)
@@ -109,13 +109,14 @@ module main(
     // chooses whether to display the generated values or the switch values
     wire [15:0] sseg_bit_input;
     
-    wire is_lose, is_win, is_win_or_lose, M_or_lose, not_q0;
+    wire is_lose, is_win, is_win_or_lose, M_or_lose, not_q0, is_not_win_or_lose;
     and and1 (is_lose, q[3], q[2], q[1], q[0]);
     not not0 (not_q0, q[0]);
     and and2 (is_win, q[3], q[2], q[1], not_q0);
 
     or  or_sel0  (M_or_lose, M, is_lose);
     or or_sel1 (is_win_or_lose, is_win, is_lose);
+    not not1 (is_not_win_or_lose, is_win_or_lose);
     
     mux16bit_4to1 mux0 (
         .s({is_win_or_lose, M_or_lose}), // 00=recall, 01=memorize, 10=win, 11=lose
@@ -136,16 +137,23 @@ module main(
         .current_page(memorization_current_page),
         .clk(clk),
         .input_bit(generated_values),
-        .stored_bit(saved_answer_values)
+        .stored_bit(saved_answer_values)   
     );
 
-    wire comparator_output;
-    comparator_64bit comparator0 (
-        .input_a(saved_answer_values),
-        .input_b(recall_all_bits_out),
-        .bit_comparison_out(comparator_output)
-    );
+    wire update_game_state, recall_based_update_game_state;
 
-    and and3 (s, comparator_output, submit_debounced);
+    recall_submission_handler recall_submission_handler0 (
+        .recall_all_bits_out(recall_all_bits_out),
+        .saved_answer_values(saved_answer_values),
+        .clk(clk),
+        .submit_button(submit_button),
+        .M(M),
+        .is_not_win_or_lose(is_not_win_or_lose),
+        .rst(rst),
+        // out
+        .update_game_state(recall_based_update_game_state),
+        .submission_result(s),
+        .led_out(attempts_left_led)
+    );
 
 endmodule

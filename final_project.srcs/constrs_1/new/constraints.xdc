@@ -43,8 +43,8 @@ set_property PACKAGE_PIN E19 [get_ports {current_page[1]}]
 	set_property IOSTANDARD LVCMOS33 [get_ports {current_page[1]}]
 
 # STAGE LEDs
-set_property PACKAGE_PIN U3 [get_ports {s}]
-	set_property IOSTANDARD LVCMOS33 [get_ports {s}]
+# set_property PACKAGE_PIN U3 [get_ports {s}]
+# 	set_property IOSTANDARD LVCMOS33 [get_ports {s}]
 set_property PACKAGE_PIN P3 [get_ports {q[0]}]
 	set_property IOSTANDARD LVCMOS33 [get_ports {q[0]}]
 set_property PACKAGE_PIN N3 [get_ports {q[1]}]
@@ -53,6 +53,14 @@ set_property PACKAGE_PIN P1 [get_ports {q[2]}]
 	set_property IOSTANDARD LVCMOS33 [get_ports {q[2]}]
 set_property PACKAGE_PIN L1 [get_ports {q[3]}]
 	set_property IOSTANDARD LVCMOS33 [get_ports {q[3]}]
+
+# ATTEMPT LEDS
+set_property PACKAGE_PIN V14 [get_ports {attempts_left_led[2]}]
+	set_property IOSTANDARD LVCMOS33 [get_ports {attempts_left_led[2]}]
+set_property PACKAGE_PIN U14 [get_ports {attempts_left_led[1]}]
+	set_property IOSTANDARD LVCMOS33 [get_ports {attempts_left_led[1]}]
+set_property PACKAGE_PIN U15 [get_ports {attempts_left_led[0]}]
+	set_property IOSTANDARD LVCMOS33 [get_ports {attempts_left_led[0]}]
 
 
 ## Switches

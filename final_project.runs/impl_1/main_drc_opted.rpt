@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date         : Sun Dec  6 23:46:39 2026
+| Date         : Mon Dec  7 16:12:32 2026
 | Host         : thethinker running 64-bit major release  (build 9200)
 | Command      : report_drc -file main_drc_opted.rpt -pb main_drc_opted.pb -rpx main_drc_opted.rpx
 | Design       : main
@@ -24,12 +24,13 @@ Table of Contents
       Design limits: <entire design considered>
            Ruledeck: default
              Max checks: <unlimited>
-             Checks found: 1
-+----------+----------+-----------------------------------------------------+--------+
-| Rule     | Severity | Description                                         | Checks |
-+----------+----------+-----------------------------------------------------+--------+
-| CFGBVS-1 | Warning  | Missing CFGBVS and CONFIG_VOLTAGE Design Properties | 1      |
-+----------+----------+-----------------------------------------------------+--------+
+             Checks found: 6
++-------------+----------+-------------------------------------------------------------+--------+
+| Rule        | Severity | Description                                                 | Checks |
++-------------+----------+-------------------------------------------------------------+--------+
+| CFGBVS-1    | Warning  | Missing CFGBVS and CONFIG_VOLTAGE Design Properties         | 1      |
+| PLHOLDVIO-2 | Warning  | Non-Optimal connections which could lead to hold violations | 5      |
++-------------+----------+-------------------------------------------------------------+--------+
 
 2. REPORT DETAILS
 -----------------
@@ -44,6 +45,47 @@ Neither the CFGBVS nor CONFIG_VOLTAGE voltage property is set in the current_des
  #where value2 is the voltage provided to configuration bank 0
 
 Refer to the device configuration user guide for more information.
+Related violations: <none>
+
+PLHOLDVIO-2#1 Warning
+Non-Optimal connections which could lead to hold violations  
+A LUT clk_driven_state_updater/clock/div3/counter/bit1/dff1/data_out_i_2__3 is driving clock pin of 4 cells. This could lead to large hold time violations. Involved cells are:
+clk_driven_state_updater/clock/div4/counter/bit0/dff1/data_out_reg,
+clk_driven_state_updater/clock/div4/counter/bit1/dff1/data_out_reg,
+clk_driven_state_updater/clock/div4/counter/bit2/dff1/data_out_reg
+clk_driven_state_updater/clock/div4/counter/bit3/dff1/data_out_reg
+Related violations: <none>
+
+PLHOLDVIO-2#2 Warning
+Non-Optimal connections which could lead to hold violations  
+A LUT clk_driven_state_updater/clock/div4/counter/bit1/dff1/data_out_i_2__4 is driving clock pin of 3 cells. This could lead to large hold time violations. Involved cells are:
+clk_driven_state_updater/clock/div5/counter/bit0/dff1/data_out_reg,
+clk_driven_state_updater/clock/div5/counter/bit1/dff1/data_out_reg
+clk_driven_state_updater/clock/div5/counter/bit2/dff1/data_out_reg
+Related violations: <none>
+
+PLHOLDVIO-2#3 Warning
+Non-Optimal connections which could lead to hold violations  
+A LUT clk_driven_state_updater/clock/div5/counter/bit1/dff1/data_out_i_2__5 is driving clock pin of 3 cells. This could lead to large hold time violations. Involved cells are:
+clk_driven_state_updater/clock/div6/counter/bit0/dff1/data_out_reg,
+clk_driven_state_updater/clock/div6/counter/bit1/dff1/data_out_reg
+clk_driven_state_updater/clock/div6/counter/bit2/dff1/data_out_reg
+Related violations: <none>
+
+PLHOLDVIO-2#4 Warning
+Non-Optimal connections which could lead to hold violations  
+A LUT clk_driven_state_updater/clock/div6/counter/bit1/dff1/data_out_i_2__6 is driving clock pin of 3 cells. This could lead to large hold time violations. Involved cells are:
+clk_driven_state_updater/clock/div7/counter/bit0/dff1/data_out_reg,
+clk_driven_state_updater/clock/div7/counter/bit1/dff1/data_out_reg
+clk_driven_state_updater/clock/div7/counter/bit2/dff1/data_out_reg
+Related violations: <none>
+
+PLHOLDVIO-2#5 Warning
+Non-Optimal connections which could lead to hold violations  
+A LUT clk_driven_state_updater/clock/div7/counter/bit1/dff1/data_out_i_2__7 is driving clock pin of 3 cells. This could lead to large hold time violations. Involved cells are:
+clk_driven_state_updater/clock/div8/counter/bit0/dff1/data_out_reg,
+clk_driven_state_updater/clock/div8/counter/bit1/dff1/data_out_reg
+clk_driven_state_updater/clock/div8/counter/bit2/dff1/data_out_reg
 Related violations: <none>
 
 

@@ -57,8 +57,11 @@ module game_state_register(
     not not5 (not_q3_and_q2, q3_and_q2);
     and and4 (d1_left, q1_xor_q0, not_q3_and_q2);
     and and5 (d1_win, q3_and_q2, q[0]);
-    // or  or_d1 (d[1], d1_left, s0_jump_0001_1101, d1_win, q3_and_q2_and_q1);
-    or or_d1 (d[1], d1_left, s0_jump_0001_1101, d1_win, q3_and_q2_and_q1, d3_right);
+    
+    wire s0_jump_0100_1000;
+    and and_d1_fail (s0_jump_0100_1000, q3_xor_q2, notq1_and_nots, not_q[0]);
+    or or_d1 (d[1], d1_left, s0_jump_0001_1101, d1_win, q3_and_q2_and_q1, d3_right, s0_jump_0100_1000);
+
     // d2 = (not_q[2] & ((q[1] & q[0]) + (not_q[1] & not_s & (q[3] ^ q[0])))) + (q[2] & (q[3] + ~(q[1] & q[0])))
     wire d2_left, d2_right, d2_left_b, d2_left_or, q1_and_q0, q3_xor_q0, q1_nand_q0, d2_right_or;
     xor  xor1  (q3_xor_q0, q[3], q[0]);
