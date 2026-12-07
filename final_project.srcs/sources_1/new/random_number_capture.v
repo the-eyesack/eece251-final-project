@@ -22,14 +22,12 @@
 
 module random_number_capture(
     input clk, get_value,
-    output [3:0] AN,
-    output [6:0] sseg
+    output wire [15:0] rand_val
     );
     
-    wire [15:0] rand_val;
     wire [15:0] lfsr_raw;
 
-    lfsr rng_core (
+    lfsr lfsr0 (
         .clk(clk),
         .en(1'b1),
         .Q(lfsr_raw)
@@ -52,33 +50,4 @@ module random_number_capture(
     dff_en cap14 (.in_D(lfsr_raw[14]), .in_CLK(clk), .in_EN(get_value), .data_out(rand_val[14]));
     dff_en cap15 (.in_D(lfsr_raw[15]), .in_CLK(clk), .in_EN(get_value), .data_out(rand_val[15]));
 
-
-    wire [3:0] sseg_out;
-    wire [1:0] AN_signal;
-
-    time_mux time_mux0 (
-        .digit0 ({rand_val[0], rand_val[1], rand_val[2], rand_val[3]}),
-        .digit1 ({rand_val[4], rand_val[5], rand_val[6], rand_val[7]}),
-        .digit2 ({rand_val[8], rand_val[9], rand_val[10], rand_val[11]}),
-        .digit3 ({rand_val[12], rand_val[13], rand_val[14], rand_val[15]}),
-        .clk(clk),
-        .sel(AN_signal),
-        .sseg_out(sseg_out)
-    );
-
-    set_AN set_AN0 (
-        .Q(AN_signal),
-        .AN(AN)
-    );
-
-    sseg_driver sseg_driver0(
-        .q (sseg_out),
-        .CA (sseg[0]),
-        .CB (sseg[1]),
-        .CC (sseg[2]),
-        .CD (sseg[3]),
-        .CE (sseg[4]),
-        .CF (sseg[5]),
-        .CG (sseg[6])
-      );
 endmodule

@@ -3,9 +3,9 @@
 // Company: 
 // Engineer: 
 // 
-// Create Date: 12/06/2026 12:39:47 PM
+// Create Date: 12/06/2026 03:41:27 PM
 // Design Name: 
-// Module Name: stage1
+// Module Name: sseg_4digit_driver
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
@@ -20,30 +20,22 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 
-module stage1(
-    input clk, generate_val, M,
-    output [3:0] AN,
-    output [6:0] sseg
+module sseg_4digit_driver(
+    input [15:0] bit_value,
+    input clk,
+    output [6:0] sseg,
+    output [3:0] AN
     );
-
-    wire [15:0] gen;
-
-   random_number_capture rand0 (
-    .clk(clk),
-    .get_value(generate_val),
-    .rand_val (gen)
-   );
 
     wire [3:0] sseg_out;
     wire [1:0] AN_signal;
 
     time_mux time_mux0 (
-        .digit0 ({gen[0], gen[1], gen[2], gen[3]}),
-        .digit1 ({gen[4], gen[5], gen[6], gen[7]}),
-        .digit2 ({gen[8], gen[9], gen[10], gen[11]}),
-        .digit3 ({gen[12], gen[13], gen[14], gen[15]}),
+        .digit0 ({bit_value[3], bit_value[2], bit_value[1], bit_value[0]}),
+        .digit1 ({bit_value[7], bit_value[6], bit_value[5], bit_value[4]}),
+        .digit2 ({bit_value[11], bit_value[10], bit_value[9], bit_value[8]}),
+        .digit3 ({bit_value[15], bit_value[14], bit_value[13], bit_value[12]}),
         .clk(clk),
-        .rst(rst),
         .sel(AN_signal),
         .sseg_out(sseg_out)
     );

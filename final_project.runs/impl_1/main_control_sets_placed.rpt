@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date         : Sun Dec  6 13:31:27 2026
+| Date         : Sun Dec  6 23:46:41 2026
 | Host         : thethinker running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file main_control_sets_placed.rpt
 | Design       : main
@@ -23,11 +23,11 @@ Table of Contents
 +----------------------------------------------------------+-------+
 |                          Status                          | Count |
 +----------------------------------------------------------+-------+
-| Total control sets                                       |     9 |
-|    Minimum number of control sets                        |     9 |
+| Total control sets                                       |    20 |
+|    Minimum number of control sets                        |    20 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
-| Unused register locations in slices containing registers |    40 |
+| Unused register locations in slices containing registers |    44 |
 +----------------------------------------------------------+-------+
 * Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
 ** Run report_qor_suggestions for automated merging and remapping suggestions
@@ -39,15 +39,15 @@ Table of Contents
 +--------------------+-------+
 |       Fanout       | Count |
 +--------------------+-------+
-| Total control sets |     9 |
+| Total control sets |    20 |
 | >= 0 to < 4        |     4 |
-| >= 4 to < 6        |     2 |
+| >= 4 to < 6        |     3 |
 | >= 6 to < 8        |     0 |
 | >= 8 to < 10       |     0 |
 | >= 10 to < 12      |     0 |
 | >= 12 to < 14      |     0 |
 | >= 14 to < 16      |     0 |
-| >= 16              |     3 |
+| >= 16              |    13 |
 +--------------------+-------+
 * Control sets can be remapped at either synth_design or opt_design
 
@@ -58,30 +58,41 @@ Table of Contents
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
-| No           | No                    | No                     |              40 |           12 |
+| No           | No                    | No                     |              48 |           16 |
 | No           | No                    | Yes                    |               0 |            0 |
-| No           | Yes                   | No                     |              16 |            4 |
-| Yes          | No                    | No                     |              16 |            3 |
+| No           | Yes                   | No                     |              48 |           12 |
+| Yes          | No                    | No                     |              80 |           18 |
 | Yes          | No                    | Yes                    |               0 |            0 |
-| Yes          | Yes                   | No                     |               0 |            0 |
+| Yes          | Yes                   | No                     |              68 |           23 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 
 
 4. Detailed Control Set Information
 -----------------------------------
 
-+------------------------------------------------------+------------------------------+--------------------+------------------+----------------+--------------+
-|                     Clock Signal                     |         Enable Signal        |  Set/Reset Signal  | Slice Load Count | Bel Load Count | Bels / Slice |
-+------------------------------------------------------+------------------------------+--------------------+------------------+----------------+--------------+
-|  rand0/time_mux0/clk_div0/div20_2/dff_en0/div23      |                              |                    |                1 |              1 |         1.00 |
-|  rand0/time_mux0/clk_div0/div2_1/dff0/data_out_reg_0 |                              |                    |                1 |              1 |         1.00 |
-|  rand0/time_mux0/clk_div0/div2_0/dff0/data_out_reg_0 |                              |                    |                1 |              1 |         1.00 |
-|  rand0/time_mux0/clk_div0/div2_2/dff0/data_out_reg_0 |                              |                    |                1 |              2 |         2.00 |
-|  rand0/time_mux0/clk_div0/div20_0/dff_en0/div01      |                              |                    |                1 |              5 |         5.00 |
-|  rand0/time_mux0/clk_div0/div20_1/dff_en0/div12      |                              |                    |                1 |              5 |         5.00 |
-|  clk_IBUF_BUFG                                       |                              | debouncer0/PB_idle |                4 |             16 |         4.00 |
-|  clk_IBUF_BUFG                                       | u_delay_dff/get_random_value |                    |                3 |             16 |         5.33 |
-|  clk_IBUF_BUFG                                       |                              |                    |                6 |             25 |         4.17 |
-+------------------------------------------------------+------------------------------+--------------------+------------------+----------------+--------------+
++-------------------------------------------------------------+----------------------------------------------+---------------------------------------------+------------------+----------------+--------------+
+|                         Clock Signal                        |                 Enable Signal                |               Set/Reset Signal              | Slice Load Count | Bel Load Count | Bels / Slice |
++-------------------------------------------------------------+----------------------------------------------+---------------------------------------------+------------------+----------------+--------------+
+|  sseg_driver0/time_mux0/clk_div0/div2_1/dff0/data_out_reg_0 |                                              |                                             |                1 |              1 |         1.00 |
+|  sseg_driver0/time_mux0/clk_div0/div2_0/dff0/data_out_reg_0 |                                              |                                             |                1 |              1 |         1.00 |
+|  sseg_driver0/time_mux0/clk_div0/div20_2/dff_en0/div23      |                                              |                                             |                1 |              1 |         1.00 |
+|  sseg_driver0/time_mux0/clk_div0/div2_2/dff0/data_out_reg_0 |                                              |                                             |                1 |              2 |         2.00 |
+|  clk_IBUF_BUFG                                              | debouncer1/update_game_state                 | debouncer0/PB_state_reg_1                   |                1 |              4 |         4.00 |
+|  sseg_driver0/time_mux0/clk_div0/div20_0/dff_en0/div01      |                                              |                                             |                1 |              5 |         5.00 |
+|  sseg_driver0/time_mux0/clk_div0/div20_1/dff_en0/div12      |                                              |                                             |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG                                              |                                              | debouncer0/PB_idle                          |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG                                              |                                              | debouncer1/PB_idle                          |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG                                              |                                              | page_button_handler0/page_debouncer/PB_idle |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG                                              | game0/ff1/en_or_rst_2                        | rst_IBUF                                    |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG                                              | game0/ff1/en_or_rst_0                        | rst_IBUF                                    |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG                                              | game0/ff1/get_random_value                   |                                             |                3 |             16 |         5.33 |
+|  clk_IBUF_BUFG                                              | game0/ff1/en_or_rst                          | rst_IBUF                                    |                6 |             16 |         2.67 |
+|  clk_IBUF_BUFG                                              | game0/ff1/en_or_rst_1                        | rst_IBUF                                    |                6 |             16 |         2.67 |
+|  clk_IBUF_BUFG                                              | page_button_handler0/page_ff1/page2_selected |                                             |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG                                              | page_button_handler0/page_ff0/page3_selected |                                             |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG                                              | page_button_handler0/page_ff0/page0_selected |                                             |                3 |             16 |         5.33 |
+|  clk_IBUF_BUFG                                              | page_button_handler0/page_ff0/page1_selected |                                             |                3 |             16 |         5.33 |
+|  clk_IBUF_BUFG                                              |                                              |                                             |               10 |             33 |         3.30 |
++-------------------------------------------------------------+----------------------------------------------+---------------------------------------------+------------------+----------------+--------------+
 
 

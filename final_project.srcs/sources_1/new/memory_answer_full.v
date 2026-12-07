@@ -21,140 +21,159 @@
 
 
 module memory_answer_full(
-    input M, p, clk,
-    input [63:0] b,
-    output [63:0] Q
+    input M, clk, rst,
+    input [1:0] current_page, //current_page is for the page being accessed
+    input [15:0] input_bit,
+    output [63:0] stored_bit
     );
 
+    
+    wire [1:0] inv_current_page;
+    not not0(inv_current_page[0], current_page[0]);
+    not not1(inv_current_page[1], current_page[1]);
+
+    wire [3:0] enable;
+    // enable page 0 storage (translate 2 bit current_page to 1 bit enable)
+    and and0 (enable[0], M, inv_current_page[1], inv_current_page[0]);
+    
+    // enable page 1 storage
+    and and1 (enable[1], M, inv_current_page[1], current_page[0]);
+    
+    // enable page 2 storage
+    and and2 (enable[2], M, current_page[1], inv_current_page[0]);
+
+    // enable page 3 storage
+    and and3 (enable[3], M, current_page[1], current_page[0]);
+    
 memory_1digit page0digit0 (
-        .M(M),
-        .p(p),
+        .enable(enable[0]),
         .clk(clk),
-        .b(b[3:0]),
-        .Q(Q[3:0])
+        .rst(rst),
+        .input_bit(input_bit[3:0]),
+        .stored_bit(stored_bit[3:0])
     );
 
     memory_1digit page0digit1 (
-        .M(M),
-        .p(p),
+        .enable(enable[0]),
         .clk(clk),
-        .b(b[7:4]),
-        .Q(Q[7:4])
+        .rst(rst),
+        .input_bit(input_bit[7:4]),
+        .stored_bit(stored_bit[7:4])
     );
 
     memory_1digit page0digit2 (
-        .M(M),
-        .p(p),
+        .enable(enable[0]),
+        .rst(rst),
         .clk(clk),
-        .b(b[11:8]),
-        .Q(Q[11:8])
+        .input_bit(input_bit[11:8]),
+        .stored_bit(stored_bit[11:8])
     );
 
     memory_1digit page0digit3 (
-        .M(M),
-        .p(p),
+        .enable(enable[0]),
+        .rst(rst),
         .clk(clk),
-        .b(b[15:12]),
-        .Q(Q[15:12])
+        .input_bit(input_bit[15:12]),
+        .stored_bit(stored_bit[15:12])
     );
 
     // Page 1 (31:16)
     memory_1digit page1digit0 (
-        .M(M),
-        .p(p),
+        .enable(enable[1]),
+        .rst(rst),
         .clk(clk),
-        .b(b[19:16]),
-        .Q(Q[19:16])
+        .input_bit(input_bit[3:0]),
+        .stored_bit(stored_bit[19:16])
     );
 
     memory_1digit page1digit1 (
-        .M(M),
-        .p(p),
+        .enable(enable[1]),
+        .rst(rst),
         .clk(clk),
-        .b(b[23:20]),
-        .Q(Q[23:20])
+        .input_bit(input_bit[7:4]),
+        .stored_bit(stored_bit[23:20])
     );
 
     memory_1digit page1digit2 (
-        .M(M),
-        .p(p),
+        .enable(enable[1]),
+        .rst(rst),
         .clk(clk),
-        .b(b[27:24]),
-        .Q(Q[27:24])
+        .input_bit(input_bit[11:8]),
+        .stored_bit(stored_bit[27:24])
     );
 
     memory_1digit page1digit3 (
-        .M(M),
-        .p(p),
+        .enable(enable[1]),
+        .rst(rst),
         .clk(clk),
-        .b(b[31:28]),
-        .Q(Q[31:28])
+        .input_bit(input_bit[15:12]),
+        .stored_bit(stored_bit[31:28])
     );
 
     // Page 2 (47:32)
     memory_1digit page2digit0 (
-        .M(M),
-        .p(p),
+        .enable(enable[2]),
+        .rst(rst),
         .clk(clk),
-        .b(b[35:32]),
-        .Q(Q[35:32])
+        .input_bit(input_bit[3:0]),
+        .stored_bit(stored_bit[35:32])
     );
 
     memory_1digit page2digit1 (
-        .M(M),
-        .p(p),
+        .enable(enable[2]),
+        .rst(rst),
         .clk(clk),
-        .b(b[39:36]),
-        .Q(Q[39:36])
+        .input_bit(input_bit[7:4]),
+        .stored_bit(stored_bit[39:36])
     );
 
     memory_1digit page2digit2 (
-        .M(M),
-        .p(p),
+        .enable(enable[2]),
+        .rst(rst),
         .clk(clk),
-        .b(b[43:40]),
-        .Q(Q[43:40])
+        .input_bit(input_bit[11:8]),
+        .stored_bit(stored_bit[43:40])
     );
 
     memory_1digit page2digit3 (
-        .M(M),
-        .p(p),
+        .enable(enable[2]),
+        .rst(rst),
         .clk(clk),
-        .b(b[47:44]),
-        .Q(Q[47:44])
+        .input_bit(input_bit[15:12]),
+        .stored_bit(stored_bit[47:44])
     );
 
     // Page 3 (63:48)
     memory_1digit page3digit0 (
-        .M(M),
-        .p(p),
+        .enable(enable[3]),
+        .rst(rst),
         .clk(clk),
-        .b(b[51:48]),
-        .Q(Q[51:48])
+        .input_bit(input_bit[3:0]),
+        .stored_bit(stored_bit[51:48])
     );
 
     memory_1digit page3digit1 (
-        .M(M),
-        .p(p),
+        .enable(enable[3]),
+        .rst(rst),
         .clk(clk),
-        .b(b[55:52]),
-        .Q(Q[55:52])
+        .input_bit(input_bit[7:4]),
+        .stored_bit(stored_bit[55:52])
     );
 
     memory_1digit page3digit2 (
-        .M(M),
-        .p(p),
+        .enable(enable[3]),
+        .rst(rst),
         .clk(clk),
-        .b(b[59:56]),
-        .Q(Q[59:56])
+        .input_bit(input_bit[11:8]),
+        .stored_bit(stored_bit[59:56])
     );
 
     memory_1digit page3digit3 (
-        .M(M),
-        .p(p),
+        .enable(enable[3]),
+        .rst(rst),
         .clk(clk),
-        .b(b[63:60]),
-        .Q(Q[63:60])
+        .input_bit(input_bit[15:12]),
+        .stored_bit(stored_bit[63:60])
     );
 
 endmodule
