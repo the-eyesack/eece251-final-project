@@ -25,7 +25,7 @@ module clock_0point2(
     output clk_signal
     );
 
-    wire div0_to_div1, div1_to_div2, div2_to_div3, div3_to_div4, div4_to_div5;
+    wire div0_to_div1, div1_to_div2, div2_to_div3, div3_to_div4, div4_to_div5, di5_to_div6, div6_to_div7, div7_to_div8;
     div_by_20 div0 (
         .clk (clk),
         .rst (rst),

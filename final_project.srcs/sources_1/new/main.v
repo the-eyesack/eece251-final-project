@@ -30,11 +30,19 @@ module main(
     output [2:0] attempts_left_led
     );
 
+    wire update_game_state, recall_based_update_game_state;
     wire s, M, button_based_update_game_state, clk_driven_update_game_state;
     wire [15:0] generated_values;
     wire [1:0] max_pages;
     wire [63:0] saved_answer_values;
 
+    wire generate_level_1, rst_or_gen_level1;
+    // level1_reset level1_reset0 (
+    //     .clk (clk),
+    //     .rst (rst),
+    //     .generate_level_1 (generate_level_1)
+    // );
+    // or or12932912 (rst_or_gen_level1, generate_level_1, rst);
 
     debouncer debouncer0 (
         .clk(clk),
@@ -56,7 +64,7 @@ module main(
         .s (s),
         .clk (clk),
         .u (update_game_state), 
-        .rst (rst),
+        .rst (rst_or_gen_level1),
         .q (q),
         .p (max_pages),
         .M (M),
@@ -72,8 +80,37 @@ module main(
     .data_out(u_delayed)
     );
 
-    and and0(get_random_value, M, u_delayed);
+    // wire init_delayed;
+    // pulse_on_startup pulse_on_startup0(
+    //     .clk(clk),
+    //     .rst (rst_or_gen_level1),
+    //     .init_delayed(init_delayed)
+    // );
 
+
+    // or  or2 (trigger_random, u_delayed, init_delayed);
+    // or or3 (get_random_value, M, trigger_random);
+
+
+
+    wire auto_running, auto_ready, auto_ready_prev, not_auto_ready_prev, init_pulse;
+
+    auto_start auto_start0 (
+        .clk(clk),
+        .rst(rst),
+        .running(auto_running),
+        .ready(auto_ready)
+    );
+
+    // 1-cycle pulse when auto_ready transitions 0 -> 1
+    dff ready_dff (.in_D(auto_ready), .in_CLK(clk), .data_out(auto_ready_prev));
+    not not_rp (not_auto_ready_prev, auto_ready_prev);
+    and and_ip (init_pulse, auto_ready, not_auto_ready_prev);
+
+    wire u_delayed_M;
+    and and0 (u_delayed_M, M, u_delayed);
+    or  or2  (get_random_value, u_delayed_M, init_pulse);
+    
     random_number_capture rand0 (
         .clk(clk),
         .get_value(get_random_value),
@@ -133,14 +170,13 @@ module main(
 
     memory_answer_full mem0 (
         .M(M),
-        .rst(rst),
+        .rst(rst_or_gen_level1),
         .current_page(memorization_current_page),
         .clk(clk),
         .input_bit(generated_values),
         .stored_bit(saved_answer_values)   
     );
 
-    wire update_game_state, recall_based_update_game_state;
 
     recall_submission_handler recall_submission_handler0 (
         .recall_all_bits_out(recall_all_bits_out),
@@ -149,7 +185,7 @@ module main(
         .submit_button(submit_button),
         .M(M),
         .is_not_win_or_lose(is_not_win_or_lose),
-        .rst(rst),
+        .rst(rst_or_gen_level1),
         // out
         .update_game_state(recall_based_update_game_state),
         .submission_result(s),
