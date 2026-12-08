@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date             : Tue Dec  8 13:00:23 2026
+| Date             : Tue Dec  8 14:43:56 2026
 | Host             : thethinker running 64-bit major release  (build 9200)
 | Command          : report_power -file main_power_routed.rpt -pb main_power_summary_routed.pb -rpx main_power_routed.rpx
 | Design           : main
@@ -33,7 +33,7 @@ Table of Contents
 | Total On-Chip Power (W)  | 0.086        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.014        |
+| Dynamic (W)              | 0.015        |
 | Device Static (W)        | 0.072        |
 | Effective TJA (C/W)      | 5.0          |
 | Max Ambient (C)          | 84.6         |
@@ -53,12 +53,13 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.001 |        3 |       --- |             --- |
-| Slice Logic    |    <0.001 |      837 |       --- |             --- |
-|   LUT as Logic |    <0.001 |      191 |     20800 |            0.92 |
-|   Register     |    <0.001 |      289 |     41600 |            0.69 |
-|   CARRY4       |    <0.001 |       12 |      8150 |            0.15 |
-|   Others       |     0.000 |      316 |       --- |             --- |
-| Signals        |    <0.001 |      460 |       --- |             --- |
+| Slice Logic    |    <0.001 |      764 |       --- |             --- |
+|   LUT as Logic |    <0.001 |      175 |     20800 |            0.84 |
+|   Register     |    <0.001 |      299 |     41600 |            0.72 |
+|   CARRY4       |    <0.001 |       16 |      8150 |            0.20 |
+|   F7/F8 Muxes  |    <0.001 |        4 |     32600 |            0.01 |
+|   Others       |     0.000 |      222 |       --- |             --- |
+| Signals        |    <0.001 |      477 |       --- |             --- |
 | I/O            |     0.012 |       41 |       106 |           38.68 |
 | Static Power   |     0.072 |          |           |                 |
 | Total          |     0.086 |          |           |                 |
@@ -71,7 +72,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.012 |       0.003 |      0.010 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.013 |       0.003 |      0.010 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.013 |       0.000 |      0.013 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.004 |       0.003 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -140,7 +141,7 @@ Table of Contents
 +------+-----------+
 | Name | Power (W) |
 +------+-----------+
-| main |     0.014 |
+| main |     0.015 |
 +------+-----------+
 
 

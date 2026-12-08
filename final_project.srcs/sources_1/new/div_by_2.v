@@ -21,16 +21,17 @@
 
 
 module div_by_2(
-    input clk,
+    input clk, reset,
     output wire Q
     );
 
     wire not_Q;
     not not0 (not_Q, Q);
 
-    dff dff0 (
+    dff_reset dff0 (
         .in_D(not_Q),
         .in_CLK(clk),
+        .reset(reset),
         .data_out(Q) 
     );
 

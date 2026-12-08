@@ -21,7 +21,7 @@
 
 
 module game_state_register(
-    input clk, s, u, rst,
+    input clk, s, u, rst, begin_button,
     output wire [3:0] q,
     output wire [1:0] p, current_page,
     output M
@@ -37,7 +37,28 @@ module game_state_register(
     not not2(not_q[2], q[2]);
     not not3(not_q[3], q[3]);
     not not4(not_s, s);
-    
+  
+  //begin state logic  
+    wire begin_button_debounced, begun, not_begun, not_rst, d_begun, en_begun;
+    not notbegun (not_begun, begun);
+    not not6     (not_rst, rst);
+
+    debouncer debouncer0 (
+        .clk(clk),
+        .PB(begin_button),
+        .PB_up(begin_button_debounced)
+    );
+
+    and and_begun_d  (d_begun, begin_button_debounced, not_rst);
+    or  or_begun_en  (en_begun, not_begun, rst);
+
+    dff_en dff_begun (
+        .in_D     (d_begun),
+        .in_CLK   (clk),
+        .in_EN    (en_begun),
+        .data_out (begun)
+    );
+
     // Shared helper terms
     wire q3_xnor_q2, notq1_and_nots, s0_jump_0001_1101;
     xnor xnor0 (q3_xnor_q2, q[3], q[2]);
@@ -48,8 +69,9 @@ module game_state_register(
     and and2 (q3_and_q2, q[3], q[2]);
     and and3 (q3_and_q2_and_q1, q3_and_q2, q[1]);
 
+    wire [3:0] d_prebegun;
     // d0 = not_q[0] + (not_q[1] & not_s & (q[3] ~^ q[2])) + (q[3] & q[2] & q[1])
-    or  or_d0 (d[0], not_q[0], s0_jump_0001_1101, q3_and_q2_and_q1);
+    or  or_d0 (d_prebegun[0], not_q[0], s0_jump_0001_1101, q3_and_q2_and_q1);
 
     // d1 = ((q[1] ^ q[0]) & ~(q[3] & q[2])) + (not_q[1] & not_s & (q[3] ~^ q[2])) + (q[3] & q[2] & q[0]) + (q[3] & q[2] & q[1])
     wire q1_xor_q0, not_q3_and_q2, d1_left, d1_win;
@@ -60,7 +82,7 @@ module game_state_register(
     
     wire s0_jump_0100_1000;
     and and_d1_fail (s0_jump_0100_1000, q3_xor_q2, notq1_and_nots, not_q[0]);
-    or or_d1 (d[1], d1_left, s0_jump_0001_1101, d1_win, q3_and_q2_and_q1, d3_right, s0_jump_0100_1000);
+    or or_d1 (d_prebegun[1], d1_left, s0_jump_0001_1101, d1_win, q3_and_q2_and_q1, d3_right, s0_jump_0100_1000);
 
     // d2 = (not_q[2] & ((q[1] & q[0]) + (not_q[1] & not_s & (q[3] ^ q[0])))) + (q[2] & (q[3] + ~(q[1] & q[0])))
     wire d2_left, d2_right, d2_left_b, d2_left_or, q1_and_q0, q3_xor_q0, q1_nand_q0, d2_right_or;
@@ -73,18 +95,22 @@ module game_state_register(
     nand nand0 (q1_nand_q0, q[1], q[0]);
     or   or2   (d2_right_or, q[3], q1_nand_q0);
     and  and11 (d2_right, q[2], d2_right_or);
-    or   or3   (d[2], d2_left, d2_right);
+    or   or3   (d_prebegun[2], d2_left, d2_right);
 
     // d3 = q[3] + (q[2] & q[1] & q[0]) + (not_q[3] & not_q[1] & not_s & (q[2] ^ q[0]))
     wire d3_middle, d3_right, q2_xor_q0;
     xor xor2  (q2_xor_q0, q[2], q[0]);
     and and12 (d3_right, not_q[3], notq1_and_nots, q2_xor_q0);
     and and13 (d3_middle, q[2], q[1], q[0]);
-    or  or4   (d[3], q[3], d3_middle, d3_right);
+    or  or4   (d_prebegun[3], q[3], d3_middle, d3_right);
+
+    and and_d0 (d[0], d_prebegun[0], begun);
+    and and_d1 (d[1], d_prebegun[1], begun);
+    and and_d2 (d[2], d_prebegun[2], begun);
+    and and_d3 (d[3], d_prebegun[3], begun);
 
     // Reset
-    wire not_rst;
-    not not6 (not_rst, rst);
+
     and r0 (d_and_reset[0], not_rst, d[0]);
     and r1 (d_and_reset[1], not_rst, d[1]);
     and r2 (d_and_reset[2], not_rst, d[2]);
@@ -104,13 +130,15 @@ module game_state_register(
     not not7  (NOT_q1_or_q0, q1_or_q0);
     and and16 (M_right, q[3], q[2], NOT_q1_or_q0);
 
-    or  or7 (M, M_left, M_middle, M_right);
+    wire M_unbegun;
+    or  or7     (M_unbegun, M_left, M_middle, M_right);
+    and and_m   (M, M_unbegun, begun);
 
     // pages
     
     // p[1]
     wire p1_left;
-    and and17 (p1_left, not_q3_and_q2, q1_or_q0);
+    and and17 (p1_left, not_q[3], q[2], q1_or_q0);
     or or8 (p[1], p1_left, q[3]);
 
     // p[0]

@@ -36,14 +36,6 @@ module main(
     wire [1:0] max_pages;
     wire [63:0] saved_answer_values;
 
-    wire generate_level_1, rst_or_gen_level1;
-    // level1_reset level1_reset0 (
-    //     .clk (clk),
-    //     .rst (rst),
-    //     .generate_level_1 (generate_level_1)
-    // );
-    // or or12932912 (rst_or_gen_level1, generate_level_1, rst);
-
     debouncer debouncer0 (
         .clk(clk),
         .PB(next_state_tester),
@@ -64,7 +56,8 @@ module main(
         .s (s),
         .clk (clk),
         .u (update_game_state), 
-        .rst (rst_or_gen_level1),
+        .begin_button (submit_button),
+        .rst (rst),
         .q (q),
         .p (max_pages),
         .M (M),
@@ -72,51 +65,31 @@ module main(
     );
 
     // get and store random number
-    wire get_random_value, u_delayed;
-    
+
+    wire get_random_value, u_delayed, M_prev, not_M_prev, new_m_state;
+
     dff u_delay_dff (
-    .in_D(update_game_state),
-    .in_CLK(clk),
-    .data_out(u_delayed)
+        .in_D     (update_game_state),
+        .in_CLK   (clk),
+        .data_out (u_delayed)
     );
 
-    // wire init_delayed;
-    // pulse_on_startup pulse_on_startup0(
-    //     .clk(clk),
-    //     .rst (rst_or_gen_level1),
-    //     .init_delayed(init_delayed)
-    // );
-
-
-    // or  or2 (trigger_random, u_delayed, init_delayed);
-    // or or3 (get_random_value, M, trigger_random);
-
-
-
-    wire auto_running, auto_ready, auto_ready_prev, not_auto_ready_prev, init_pulse;
-
-    auto_start auto_start0 (
-        .clk(clk),
-        .rst(rst),
-        .running(auto_running),
-        .ready(auto_ready)
+    dff m_edge_dff (
+        .in_D     (M),
+        .in_CLK   (clk),
+        .data_out (M_prev)
     );
 
-    // 1-cycle pulse when auto_ready transitions 0 -> 1
-    dff ready_dff (.in_D(auto_ready), .in_CLK(clk), .data_out(auto_ready_prev));
-    not not_rp (not_auto_ready_prev, auto_ready_prev);
-    and and_ip (init_pulse, auto_ready, not_auto_ready_prev);
+    not not_mp      (not_M_prev, M_prev);
+    or  or_new_m    (new_m_state, not_M_prev, u_delayed);
+    and and0        (get_random_value, M, new_m_state);
 
-    wire u_delayed_M;
-    and and0 (u_delayed_M, M, u_delayed);
-    or  or2  (get_random_value, u_delayed_M, init_pulse);
-    
     random_number_capture rand0 (
-        .clk(clk),
-        .get_value(get_random_value),
-        .rand_val(generated_values)
+        .clk       (clk),
+        .get_value (get_random_value),
+        .rand_val  (generated_values)
     );
-
+    
     // page selector logic
 
     page_button_handler page_button_handler0 (
@@ -170,7 +143,7 @@ module main(
 
     memory_answer_full mem0 (
         .M(M),
-        .rst(rst_or_gen_level1),
+        .rst(rst),
         .current_page(memorization_current_page),
         .clk(clk),
         .input_bit(generated_values),
@@ -185,7 +158,7 @@ module main(
         .submit_button(submit_button),
         .M(M),
         .is_not_win_or_lose(is_not_win_or_lose),
-        .rst(rst_or_gen_level1),
+        .rst(rst),
         // out
         .update_game_state(recall_based_update_game_state),
         .submission_result(s),

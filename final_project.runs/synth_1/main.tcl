@@ -76,7 +76,6 @@ OPTRACE "Adding files" START { }
 read_verilog -library xil_defaultlib {
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/attempts.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/attempts_remaining_led.v}
-  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/auto_start.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clk_driven_state_update.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clock_0point2.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/comparator.v}

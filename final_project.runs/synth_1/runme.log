@@ -8,12 +8,12 @@
   **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
   **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
   **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
-  **** Start of session at: Tue Dec  8 12:58:26 2026
+  **** Start of session at: Tue Dec  8 14:41:10 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source main.tcl -notrace
-create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:06 . Memory (MB): peak = 493.867 ; gain = 213.016
+create_project: Time (s): cpu = 00:00:12 ; elapsed = 00:00:09 . Memory (MB): peak = 494.461 ; gain = 215.285
 Command: read_checkpoint -auto_incremental -incremental {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/utils_1/imports/synth_1/main.dcp}
 INFO: [Vivado 12-5825] Read reference checkpoint from C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/utils_1/imports/synth_1/main.dcp for incremental synthesis
 INFO: [Vivado 12-7989] Please ensure there are no constraint changes
@@ -26,15 +26,15 @@ INFO: [Designutils 20-5440] No compile time benefit to using incremental synthes
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 17000
+INFO: [Synth 8-7075] Helper process launched with PID 25848
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1179.539 ; gain = 494.961
+Starting RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1178.406 ; gain = 494.836
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-11241] undeclared symbol 'div5_to_div6', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clock_0point2.v:59]
-INFO: [Synth 8-11241] undeclared symbol 'q3_xor_q2', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:62]
-INFO: [Synth 8-11241] undeclared symbol 'd3_right', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:63]
-WARNING: [Synth 8-8895] 'd3_right' is already implicitly declared on line 63 [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:79]
-WARNING: [Synth 8-8895] 'q3_xor_q2' is already implicitly declared on line 62 [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:95]
+INFO: [Synth 8-11241] undeclared symbol 'q3_xor_q2', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:84]
+INFO: [Synth 8-11241] undeclared symbol 'd3_right', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:85]
+WARNING: [Synth 8-8895] 'd3_right' is already implicitly declared on line 85 [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:101]
+WARNING: [Synth 8-8895] 'q3_xor_q2' is already implicitly declared on line 84 [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:121]
 INFO: [Synth 8-11241] undeclared symbol 'ff_en', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/page_button_handler.v:68]
 INFO: [Synth 8-11241] undeclared symbol 'is_win_or_lose', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/recall_submission_handler.v:55]
 INFO: [Synth 8-11241] undeclared symbol 'current_attempt', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/recall_submission_handler.v:58]
@@ -43,14 +43,14 @@ WARNING: [Synth 8-2254] instance name 'CC' matches net/port name [C:/Users/score
 INFO: [Synth 8-6826] previous declaration of 'CC' is from here [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_driver.v:27]
 WARNING: [Synth 8-2254] instance name 'CD' matches net/port name [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_driver.v:49]
 INFO: [Synth 8-6826] previous declaration of 'CD' is from here [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_driver.v:28]
-INFO: [Synth 8-11241] undeclared symbol 'is_not_win_or_lose', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:126]
-WARNING: [Synth 8-8895] 'is_not_win_or_lose' is already implicitly declared on line 126 [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:149]
+INFO: [Synth 8-11241] undeclared symbol 'is_not_win_or_lose', assumed default net type 'wire' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:99]
+WARNING: [Synth 8-8895] 'is_not_win_or_lose' is already implicitly declared on line 99 [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:122]
 INFO: [Synth 8-6157] synthesizing module 'main' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:23]
 INFO: [Synth 8-6157] synthesizing module 'debouncer' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/debouncer.v:3]
 INFO: [Synth 8-6155] done synthesizing module 'debouncer' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/debouncer.v:3]
-WARNING: [Synth 8-7071] port 'PB_state' of module 'debouncer' is unconnected for instance 'debouncer0' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:47]
-WARNING: [Synth 8-7071] port 'PB_down' of module 'debouncer' is unconnected for instance 'debouncer0' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:47]
-WARNING: [Synth 8-7023] instance 'debouncer0' of module 'debouncer' has 5 connections declared, but only 3 given [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:47]
+WARNING: [Synth 8-7071] port 'PB_state' of module 'debouncer' is unconnected for instance 'debouncer0' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:39]
+WARNING: [Synth 8-7071] port 'PB_down' of module 'debouncer' is unconnected for instance 'debouncer0' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:39]
+WARNING: [Synth 8-7023] instance 'debouncer0' of module 'debouncer' has 5 connections declared, but only 3 given [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:39]
 INFO: [Synth 8-6157] synthesizing module 'clk_driven_state_update' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clk_driven_state_update.v:23]
 INFO: [Synth 8-6157] synthesizing module 'clock_0point2' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clock_0point2.v:23]
 INFO: [Synth 8-6157] synthesizing module 'div_by_20' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_20.v:23]
@@ -71,12 +71,15 @@ INFO: [Synth 8-6157] synthesizing module 'div_by_5' [C:/Users/score/Documents/Wo
 INFO: [Synth 8-6157] synthesizing module 'mod_5_counter' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mod_5_counter.v:23]
 INFO: [Synth 8-6155] done synthesizing module 'mod_5_counter' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mod_5_counter.v:23]
 INFO: [Synth 8-6155] done synthesizing module 'div_by_5' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_5.v:23]
+INFO: [Synth 8-6157] synthesizing module 'div_by_2' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_2.v:23]
+INFO: [Synth 8-6155] done synthesizing module 'div_by_2' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_2.v:23]
 INFO: [Synth 8-6155] done synthesizing module 'clock_0point2' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clock_0point2.v:23]
 INFO: [Synth 8-6155] done synthesizing module 'clk_driven_state_update' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clk_driven_state_update.v:23]
 INFO: [Synth 8-6157] synthesizing module 'game_state_register' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:23]
+WARNING: [Synth 8-7071] port 'PB_state' of module 'debouncer' is unconnected for instance 'debouncer0' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:46]
+WARNING: [Synth 8-7071] port 'PB_down' of module 'debouncer' is unconnected for instance 'debouncer0' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:46]
+WARNING: [Synth 8-7023] instance 'debouncer0' of module 'debouncer' has 5 connections declared, but only 3 given [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:46]
 INFO: [Synth 8-6155] done synthesizing module 'game_state_register' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v:23]
-INFO: [Synth 8-6157] synthesizing module 'auto_start' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/auto_start.v:22]
-INFO: [Synth 8-6155] done synthesizing module 'auto_start' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/auto_start.v:22]
 INFO: [Synth 8-6157] synthesizing module 'random_number_capture' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/random_number_capture.v:23]
 INFO: [Synth 8-6157] synthesizing module 'lfsr' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/lfsr.v:23]
 INFO: [Synth 8-6155] done synthesizing module 'lfsr' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/lfsr.v:23]
@@ -97,8 +100,12 @@ INFO: [Synth 8-6155] done synthesizing module 'page_select' (0#1) [C:/Users/scor
 INFO: [Synth 8-6157] synthesizing module 'sseg_4digit_driver' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_4digit_driver.v:23]
 INFO: [Synth 8-6157] synthesizing module 'time_mux' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux.v:23]
 INFO: [Synth 8-6157] synthesizing module 'time_mux_clk_div' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_clk_div.v:3]
-INFO: [Synth 8-6157] synthesizing module 'div_by_2' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_2.v:23]
-INFO: [Synth 8-6155] done synthesizing module 'div_by_2' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_2.v:23]
+WARNING: [Synth 8-7071] port 'reset' of module 'div_by_2' is unconnected for instance 'div2_0' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_clk_div.v:29]
+WARNING: [Synth 8-7023] instance 'div2_0' of module 'div_by_2' has 3 connections declared, but only 2 given [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_clk_div.v:29]
+WARNING: [Synth 8-7071] port 'reset' of module 'div_by_2' is unconnected for instance 'div2_1' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_clk_div.v:34]
+WARNING: [Synth 8-7023] instance 'div2_1' of module 'div_by_2' has 3 connections declared, but only 2 given [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_clk_div.v:34]
+WARNING: [Synth 8-7071] port 'reset' of module 'div_by_2' is unconnected for instance 'div2_2' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_clk_div.v:39]
+WARNING: [Synth 8-7023] instance 'div2_2' of module 'div_by_2' has 3 connections declared, but only 2 given [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_clk_div.v:39]
 INFO: [Synth 8-6155] done synthesizing module 'time_mux_clk_div' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_clk_div.v:3]
 INFO: [Synth 8-6157] synthesizing module 'counter_mod4' [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/counter_mod4.v:23]
 INFO: [Synth 8-6155] done synthesizing module 'counter_mod4' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/counter_mod4.v:23]
@@ -163,23 +170,22 @@ INFO: [Synth 8-6155] done synthesizing module 'recall_submission_handler' (0#1) 
 INFO: [Synth 8-6155] done synthesizing module 'main' (0#1) [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:23]
 WARNING: [Synth 8-3848] Net AN3 in module/entity sseg_driver does not have driver. [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_driver.v:32]
 WARNING: [Synth 8-3848] Net is_win_or_lose in module/entity recall_submission_handler does not have driver. [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/recall_submission_handler.v:55]
-WARNING: [Synth 8-3848] Net rst_or_gen_level1 in module/entity main does not have driver. [C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v:39]
 WARNING: [Synth 8-7129] Port is_win_or_lose in module attempts is either unconnected or has no load
 WARNING: [Synth 8-7129] Port AN3 in module sseg_driver is either unconnected or has no load
 WARNING: [Synth 8-7129] Port M in module page_select is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1291.312 ; gain = 606.734
+Finished RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1290.152 ; gain = 606.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1291.312 ; gain = 606.734
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1290.152 ; gain = 606.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1291.312 ; gain = 606.734
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1290.152 ; gain = 606.582
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1291.312 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1290.152 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -190,31 +196,31 @@ INFO: [Project 1-236] Implementation specific constraints were found while readi
 Resolution: To avoid this warning, move constraints listed in [.Xil/main_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1369.176 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1369.879 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1369.176 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1369.879 ; gain = 0.000
 INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 1369.176 ; gain = 684.598
+Finished Constraint Validation : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 1369.879 ; gain = 686.309
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a35tcpg236-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 1369.176 ; gain = 684.598
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 1369.879 ; gain = 686.309
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 1369.176 ; gain = 684.598
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 1369.879 ; gain = 686.309
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1369.176 ; gain = 684.598
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 1369.879 ; gain = 686.309
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-223] decloning instance 'sseg_driver0/sseg_driver0/CC__0' (decoder) to 'sseg_driver0/sseg_driver0/CD__0'
 ---------------------------------------------------------------------------------
@@ -222,10 +228,10 @@ Start RTL Component Statistics
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---XORs : 
-	   2 Input      1 Bit         XORs := 144   
+	   2 Input      1 Bit         XORs := 135   
 	   4 Input      1 Bit         XORs := 1     
 +---Registers : 
-	                1 Bit    Registers := 242   
+	                1 Bit    Registers := 238   
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -243,25 +249,25 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:21 . Memory (MB): peak = 1369.176 ; gain = 684.598
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:29 ; elapsed = 00:00:30 . Memory (MB): peak = 1369.879 ; gain = 686.309
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1499.621 ; gain = 815.043
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:37 ; elapsed = 00:00:38 . Memory (MB): peak = 1494.004 ; gain = 810.434
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 1552.891 ; gain = 868.312
+Finished Timing Optimization : Time (s): cpu = 00:00:39 ; elapsed = 00:00:41 . Memory (MB): peak = 1545.426 ; gain = 861.855
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 1559.602 ; gain = 875.023
+Finished Technology Mapping : Time (s): cpu = 00:00:39 ; elapsed = 00:00:41 . Memory (MB): peak = 1554.930 ; gain = 871.359
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -279,37 +285,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1755.820 ; gain = 1071.242
+Finished IO Insertion : Time (s): cpu = 00:00:45 ; elapsed = 00:00:47 . Memory (MB): peak = 1750.527 ; gain = 1066.957
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1755.820 ; gain = 1071.242
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:45 ; elapsed = 00:00:47 . Memory (MB): peak = 1750.527 ; gain = 1066.957
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1755.820 ; gain = 1071.242
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:45 ; elapsed = 00:00:47 . Memory (MB): peak = 1750.527 ; gain = 1066.957
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1755.820 ; gain = 1071.242
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:45 ; elapsed = 00:00:47 . Memory (MB): peak = 1750.527 ; gain = 1066.957
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1755.820 ; gain = 1071.242
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:45 ; elapsed = 00:00:47 . Memory (MB): peak = 1750.527 ; gain = 1066.957
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1755.820 ; gain = 1071.242
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:45 ; elapsed = 00:00:47 . Memory (MB): peak = 1750.527 ; gain = 1066.957
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -326,39 +332,40 @@ Report Cell Usage:
 |      |Cell   |Count |
 +------+-------+------+
 |1     |BUFG   |     1|
-|2     |CARRY4 |    12|
-|3     |LUT1   |    18|
-|4     |LUT2   |    18|
-|5     |LUT3   |    12|
+|2     |CARRY4 |    16|
+|3     |LUT1   |    24|
+|4     |LUT2   |    21|
+|5     |LUT3   |    39|
 |6     |LUT4   |    64|
-|7     |LUT5   |    34|
-|8     |LUT6   |    74|
-|9     |FDRE   |   289|
-|10    |IBUF   |    21|
-|11    |OBUF   |    20|
+|7     |LUT5   |    25|
+|8     |LUT6   |    50|
+|9     |MUXF7  |     4|
+|10    |FDRE   |   299|
+|11    |IBUF   |    21|
+|12    |OBUF   |    20|
 +------+-------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:30 ; elapsed = 00:00:33 . Memory (MB): peak = 1755.820 ; gain = 1071.242
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:45 ; elapsed = 00:00:47 . Memory (MB): peak = 1750.527 ; gain = 1066.957
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:22 ; elapsed = 00:00:31 . Memory (MB): peak = 1755.820 ; gain = 993.379
-Synthesis Optimization Complete : Time (s): cpu = 00:00:31 ; elapsed = 00:00:33 . Memory (MB): peak = 1755.820 ; gain = 1071.242
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:32 ; elapsed = 00:00:44 . Memory (MB): peak = 1750.527 ; gain = 987.230
+Synthesis Optimization Complete : Time (s): cpu = 00:00:46 ; elapsed = 00:00:47 . Memory (MB): peak = 1750.527 ; gain = 1066.957
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1763.840 ; gain = 0.000
-INFO: [Netlist 29-17] Analyzing 12 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1758.086 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 20 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1766.570 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1761.656 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Synth Design complete | Checksum: f9303420
+Synth Design complete | Checksum: a08cca69
 INFO: [Common 17-83] Releasing license: Synthesis
-105 Infos, 49 Warnings, 0 Critical Warnings and 0 Errors encountered.
+103 Infos, 57 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:36 ; elapsed = 00:00:40 . Memory (MB): peak = 1766.570 ; gain = 1267.262
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1766.570 ; gain = 0.000
+synth_design: Time (s): cpu = 00:00:51 ; elapsed = 00:00:55 . Memory (MB): peak = 1761.656 ; gain = 1261.031
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1761.656 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.runs/synth_1/main.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file main_utilization_synth.rpt -pb main_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 12:59:16 2026...
+INFO: [Common 17-206] Exiting Vivado at Tue Dec  8 14:42:20 2026...

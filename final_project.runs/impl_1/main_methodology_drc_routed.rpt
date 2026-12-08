@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date         : Tue Dec  8 13:00:23 2026
+| Date         : Tue Dec  8 14:43:56 2026
 | Host         : thethinker running 64-bit major release  (build 9200)
 | Command      : report_methodology -file main_methodology_drc_routed.rpt -pb main_methodology_drc_routed.pb -rpx main_methodology_drc_routed.rpx
 | Design       : main
@@ -23,11 +23,11 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max checks: <unlimited>
-             Checks found: 81
+             Checks found: 79
 +-----------+------------------+-------------------------------+--------+
 | Rule      | Severity         | Description                   | Checks |
 +-----------+------------------+-------------------------------+--------+
-| TIMING-17 | Critical Warning | Non-clocked sequential cell   | 45     |
+| TIMING-17 | Critical Warning | Non-clocked sequential cell   | 43     |
 | TIMING-18 | Warning          | Missing input or output delay | 36     |
 +-----------+------------------+-------------------------------+--------+
 
@@ -170,90 +170,80 @@ Related violations: <none>
 
 TIMING-17#28 Critical Warning
 Non-clocked sequential cell  
-The clock pin clk_driven_state_updater/clock/div8/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin clk_driven_state_updater/clock/div8/dff0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#29 Critical Warning
 Non-clocked sequential cell  
-The clock pin clk_driven_state_updater/clock/div8/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#30 Critical Warning
 Non-clocked sequential cell  
-The clock pin clk_driven_state_updater/clock/div8/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#31 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#32 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#33 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/dff_en0/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#34 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#35 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/dff_en0/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#36 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#37 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#38 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/dff_en0/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#39 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div2_0/dff0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#40 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/dff_en0/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div2_1/dff0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#41 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div2_0/dff0/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_driver0/time_mux0/clk_div0/div2_2/dff0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#42 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div2_1/dff0/data_out_reg/C is not reached by a timing clock
-Related violations: <none>
-
-TIMING-17#43 Critical Warning
-Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div2_2/dff0/data_out_reg/C is not reached by a timing clock
-Related violations: <none>
-
-TIMING-17#44 Critical Warning
-Non-clocked sequential cell  
 The clock pin sseg_driver0/time_mux0/counter0/bit0/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
-TIMING-17#45 Critical Warning
+TIMING-17#43 Critical Warning
 Non-clocked sequential cell  
 The clock pin sseg_driver0/time_mux0/counter0/bit1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>

@@ -19,7 +19,7 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-// 0.2Hz clock (5 second period)
+// 0.5Hz clock (2 second period)
 module clock_0point2(
     input clk, rst,
     output clk_signal
@@ -68,10 +68,10 @@ module clock_0point2(
         .rst (rst),
         .clk_div (div7_to_div8)   
     );
-    div_by_5 div8 (
+    div_by_2 div8 (
         .clk (div7_to_div8),
-        .rst (rst),
-        .clk_div (clk_signal)   
+        .reset (rst),
+        .Q (clk_signal)   
     );
     
 endmodule
