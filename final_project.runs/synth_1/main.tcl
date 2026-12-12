@@ -98,16 +98,24 @@ read_verilog -library xil_defaultlib {
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mod_5_counter.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux16bit_4to1.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux4bit_2to1.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux4bit_4to1.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux7bit_2to1.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux7bit_4to1.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/page_button_handler.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/page_select.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/random_number_capture.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/recall_submission_handler.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/set_AN.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_4digit_driver.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_controller.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_driver.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_lose.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_start.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/sseg_win.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_clk_div.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/time_mux_static_messages.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/main.v}
 }
 OPTRACE "Adding files" END { }

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date         : Tue Dec  8 14:43:56 2026
+| Date         : Fri Dec 11 21:22:38 2026
 | Host         : thethinker running 64-bit major release  (build 9200)
 | Command      : report_methodology -file main_methodology_drc_routed.rpt -pb main_methodology_drc_routed.pb -rpx main_methodology_drc_routed.rpx
 | Design       : main
@@ -23,12 +23,12 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max checks: <unlimited>
-             Checks found: 79
+             Checks found: 128
 +-----------+------------------+-------------------------------+--------+
 | Rule      | Severity         | Description                   | Checks |
 +-----------+------------------+-------------------------------+--------+
-| TIMING-17 | Critical Warning | Non-clocked sequential cell   | 43     |
-| TIMING-18 | Warning          | Missing input or output delay | 36     |
+| TIMING-17 | Critical Warning | Non-clocked sequential cell   | 88     |
+| TIMING-18 | Warning          | Missing input or output delay | 40     |
 +-----------+------------------+-------------------------------+--------+
 
 2. REPORT DETAILS
@@ -175,77 +175,302 @@ Related violations: <none>
 
 TIMING-17#29 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_1/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#30 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_1/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#31 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_1/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#32 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_1/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#33 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_1/dff_en0/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_1/dff_en0/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#34 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_2/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#35 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_2/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#36 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_2/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#37 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_2/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#38 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div20_2/dff_en0/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div20_2/dff_en0/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#39 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div2_0/dff0/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div2_0/dff0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#40 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div2_1/dff0/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div2_1/dff0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#41 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/clk_div0/div2_2/dff0/dff1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/clk_div0/div2_2/dff0/dff1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#42 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/counter0/bit0/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/counter0/bit0/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#43 Critical Warning
 Non-clocked sequential cell  
-The clock pin sseg_driver0/time_mux0/counter0/bit1/data_out_reg/C is not reached by a timing clock
+The clock pin sseg_default/time_mux0/counter0/bit1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#44 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_1/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#45 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_1/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#46 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_1/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#47 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_1/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#48 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_1/dff_en0/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#49 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_2/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#50 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_2/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#51 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_2/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#52 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_2/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#53 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div20_2/dff_en0/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#54 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div2_0/dff0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#55 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div2_1/dff0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#56 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/clk_div0/div2_2/dff0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#57 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/counter0/bit0/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#58 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_lose0/mux0/counter0/bit1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#59 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_1/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#60 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_1/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#61 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_1/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#62 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_1/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#63 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_1/dff_en0/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#64 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_2/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#65 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_2/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#66 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_2/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#67 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_2/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#68 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div20_2/dff_en0/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#69 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div2_0/dff0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#70 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div2_1/dff0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#71 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/clk_div0/div2_2/dff0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#72 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/counter0/bit0/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#73 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_start0/mux0/counter0/bit1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#74 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_1/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#75 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_1/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#76 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_1/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#77 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_1/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#78 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_1/dff_en0/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#79 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_2/decade_divider/counter/bit0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#80 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_2/decade_divider/counter/bit1/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#81 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_2/decade_divider/counter/bit2/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#82 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_2/decade_divider/counter/bit3/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#83 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div20_2/dff_en0/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#84 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div2_0/dff0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#85 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div2_1/dff0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#86 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/clk_div0/div2_2/dff0/dff1/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#87 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/counter0/bit0/data_out_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#88 Critical Warning
+Non-clocked sequential cell  
+The clock pin sseg_win0/mux0/counter0/bit1/data_out_reg/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-18#1 Warning
@@ -350,80 +575,100 @@ Related violations: <none>
 
 TIMING-18#21 Warning
 Missing input or output delay  
-An output delay is missing on attempts_left_led[0] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on AN[0] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#22 Warning
 Missing input or output delay  
-An output delay is missing on attempts_left_led[1] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on AN[1] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#23 Warning
 Missing input or output delay  
-An output delay is missing on attempts_left_led[2] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on AN[2] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#24 Warning
 Missing input or output delay  
-An output delay is missing on current_page[0] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on AN[3] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#25 Warning
 Missing input or output delay  
-An output delay is missing on current_page[1] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on attempts_left_led[0] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#26 Warning
 Missing input or output delay  
-An output delay is missing on q[0] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on attempts_left_led[1] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#27 Warning
 Missing input or output delay  
-An output delay is missing on q[1] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on attempts_left_led[2] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#28 Warning
 Missing input or output delay  
-An output delay is missing on q[2] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on current_page[0] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#29 Warning
 Missing input or output delay  
-An output delay is missing on q[3] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on current_page[1] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#30 Warning
 Missing input or output delay  
-An output delay is missing on sseg[0] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on q[0] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#31 Warning
 Missing input or output delay  
-An output delay is missing on sseg[1] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on q[1] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#32 Warning
 Missing input or output delay  
-An output delay is missing on sseg[2] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on q[2] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#33 Warning
 Missing input or output delay  
-An output delay is missing on sseg[3] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on q[3] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#34 Warning
 Missing input or output delay  
-An output delay is missing on sseg[4] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on sseg[0] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#35 Warning
 Missing input or output delay  
-An output delay is missing on sseg[5] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+An output delay is missing on sseg[1] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>
 
 TIMING-18#36 Warning
+Missing input or output delay  
+An output delay is missing on sseg[2] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+Related violations: <none>
+
+TIMING-18#37 Warning
+Missing input or output delay  
+An output delay is missing on sseg[3] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+Related violations: <none>
+
+TIMING-18#38 Warning
+Missing input or output delay  
+An output delay is missing on sseg[4] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+Related violations: <none>
+
+TIMING-18#39 Warning
+Missing input or output delay  
+An output delay is missing on sseg[5] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+Related violations: <none>
+
+TIMING-18#40 Warning
 Missing input or output delay  
 An output delay is missing on sseg[6] relative to the rising and/or falling clock edge(s) of sys_clk_pin.
 Related violations: <none>

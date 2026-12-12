@@ -9,7 +9,7 @@
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
-// Description: 
+// Description: selects which of the 4 seven-segment display digits is currently lit based on the 2-bit input Q[1:0]
 // 
 // Dependencies: 
 // 

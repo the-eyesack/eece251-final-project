@@ -1,75 +1,40 @@
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="22632" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="26688" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="23276" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="6548" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="12864" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="21124" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="11156" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="14848" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="22884" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="19840" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="2524" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="20672" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="21536" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="4712" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="22468" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="7904" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="18792" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="22764" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="24448" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="22392" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="21036" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="23888" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="17552" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>

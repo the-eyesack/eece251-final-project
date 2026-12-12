@@ -57,6 +57,7 @@ module main(
         .clk (clk),
         .u (update_game_state), 
         .begin_button (submit_button),
+        .not_begun (start_signal),
         .rst (rst),
         .q (q),
         .p (max_pages),
@@ -134,11 +135,51 @@ module main(
         .D(sseg_bit_input)
     );
 
-    sseg_4digit_driver sseg_driver0 (
+    // sseg NOTE: might have to add invididual ANs
+    wire [6:0] default_sseg, start_sseg, lose_sseg, win_sseg;
+    wire [3:0] start_AN, default_AN, lose_AN, win_AN; //may or may not be used
+    wire start_signal;
+
+    sseg_start sseg_start0 (
+        .clk(clk),
+        .sseg_output (start_sseg),
+        .AN (start_AN)
+    );
+
+    sseg_lose sseg_lose0 (
+        .clk(clk),
+        .sseg_output (lose_sseg),
+        .AN (lose_AN)
+    );
+
+    sseg_win sseg_win0 (
+        .clk(clk),
+        .sseg_output (win_sseg),
+        .AN (win_AN)
+    );
+
+    sseg_4digit_driver sseg_default (
         .bit_value(sseg_bit_input[15:0]),
         .clk(clk),
-        .sseg(sseg),
-        .AN(AN)
+        .sseg(default_sseg),
+        .AN(default_AN)
+    );
+
+
+    sseg_controller sseg_controller0 (
+        .win_sseg(win_sseg),
+        .lose_sseg(lose_sseg),
+        .default_sseg(default_sseg),
+        .start_sseg(start_sseg),  
+        .win_AN(win_AN),
+        .lose_AN(lose_AN),
+        .default_AN(default_AN),
+        .start_AN(start_AN), 
+        .win_signal(is_win),
+        .lose_signal(is_lose),
+        .start_signal(start_signal),
+        .controlled_sseg(sseg),
+        .controlled_AN(AN)      
     );
 
     memory_answer_full mem0 (

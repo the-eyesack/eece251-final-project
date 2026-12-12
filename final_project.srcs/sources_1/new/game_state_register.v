@@ -21,7 +21,7 @@
 
 
 module game_state_register(
-    input clk, s, u, rst, begin_button,
+    input clk, s, u, rst, begin_button, not_begun,
     output wire [3:0] q,
     output wire [1:0] p, current_page,
     output M
