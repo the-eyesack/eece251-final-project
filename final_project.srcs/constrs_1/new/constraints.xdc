@@ -30,8 +30,10 @@ set_property PACKAGE_PIN T18 [get_ports next_page_button]
 	set_property IOSTANDARD LVCMOS33 [get_ports next_page_button]
 set_property PACKAGE_PIN T17 [get_ports submit_button]
 	set_property IOSTANDARD LVCMOS33 [get_ports submit_button]
-set_property PACKAGE_PIN U17 [get_ports next_state_tester]
-	set_property IOSTANDARD LVCMOS33 [get_ports next_state_tester]
+
+# debug button
+# set_property PACKAGE_PIN U17 [get_ports next_state_tester]
+# 	set_property IOSTANDARD LVCMOS33 [get_ports next_state_tester]
 
 set_property PACKAGE_PIN W19 [get_ports rst]
 	set_property IOSTANDARD LVCMOS33 [get_ports rst]
