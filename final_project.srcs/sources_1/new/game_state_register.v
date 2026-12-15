@@ -21,10 +21,11 @@
 
 
 module game_state_register(
-    input clk, s, u, rst, begin_button, not_begun,
+    input clk, submission_result, u, rst, begin_button, 
     output wire [3:0] q,
     output wire [1:0] p, current_page,
-    output M
+    output M, 
+    output wire not_begun
     );
 
     wire [3:0] d;
@@ -36,10 +37,10 @@ module game_state_register(
     not not1(not_q[1], q[1]);
     not not2(not_q[2], q[2]);
     not not3(not_q[3], q[3]);
-    not not4(not_s, s);
+    not not4(not_s, submission_result);
   
     //begin state logic  
-    wire begin_button_debounced, begun, not_begun, not_rst, d_begun, en_begun;
+    wire begin_button_debounced, begun, not_rst, d_begun, en_begun;
     not notbegun (not_begun, begun);
     not not6     (not_rst, rst);
 

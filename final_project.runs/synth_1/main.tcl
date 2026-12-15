@@ -56,6 +56,7 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param chipscope.maxJobs 3
 set_param general.usePosixSpawnForFork 1
 set_param xicom.use_bs_reader 1
 OPTRACE "Creating in-memory project" START { }
@@ -76,13 +77,14 @@ read_verilog -library xil_defaultlib {
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/attempts.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/attempts_remaining_led.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clk_driven_state_update.v}
-  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clock_0point2.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/clock_2second.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/comparator.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/comparator_64bit.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/counter_mod4.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/debouncer.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/decade_counter.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/decoder.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/detect_win_lose.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/dff.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/dff_en.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/dff_reset.v}
@@ -91,11 +93,13 @@ read_verilog -library xil_defaultlib {
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_20.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/div_by_5.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/game_state_register.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/generate_random_value.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/lfsr.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/memory_1digit.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/memory_answer_full.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mod_5_counter.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux.v}
+  {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux16bit_2to1.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux16bit_4to1.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux4bit_2to1.v}
   {C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.srcs/sources_1/new/mux4bit_4to1.v}

@@ -21,11 +21,32 @@
 
 
 module sseg_controller(
-    input win_signal, lose_signal, start_signal,
-    input [6:0] win_sseg, lose_sseg, start_sseg, default_sseg,
-    input [3:0] win_AN, lose_AN, start_AN, default_AN,
+    input win_signal, lose_signal, start_signal, clk,
+    input [6:0] default_sseg,
+    input [3:0] default_AN,
     output [3:0] controlled_AN,
     output [6:0] controlled_sseg //what actually is displayed
+    );
+
+    wire [6:0] win_sseg, lose_sseg, start_sseg;
+    wire [3:0] win_AN, lose_AN, start_AN;
+
+    sseg_start sseg_start0 (
+        .clk(clk),
+        .sseg_output (start_sseg),
+        .AN (start_AN)
+    );
+
+    sseg_lose sseg_lose0 (
+        .clk(clk),
+        .sseg_output (lose_sseg),
+        .AN (lose_AN)
+    );
+
+    sseg_win sseg_win0 (
+        .clk(clk),
+        .sseg_output (win_sseg),
+        .AN (win_AN)
     );
 
     wire [6:0] muxa_to_muxb;

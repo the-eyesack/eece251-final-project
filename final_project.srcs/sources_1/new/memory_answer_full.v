@@ -9,7 +9,7 @@
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
-// Description: 
+// Description: saves the generated values 
 // 
 // Dependencies: 
 // 
@@ -33,19 +33,14 @@ module memory_answer_full(
     not not1(inv_current_page[1], current_page[1]);
 
     wire [3:0] enable;
-    // enable page 0 storage (translate 2 bit current_page to 1 bit enable)
+    // enable page 0-3 storage (translate 2 bit current_page to 1 bit enable)
     and and0 (enable[0], M, inv_current_page[1], inv_current_page[0]);
-    
-    // enable page 1 storage
     and and1 (enable[1], M, inv_current_page[1], current_page[0]);
-    
-    // enable page 2 storage
     and and2 (enable[2], M, current_page[1], inv_current_page[0]);
-
-    // enable page 3 storage
     and and3 (enable[3], M, current_page[1], current_page[0]);
     
-memory_1digit page0digit0 (
+    // page 0
+    memory_1digit page0digit0 (
         .enable(enable[0]),
         .clk(clk),
         .rst(rst),
@@ -77,7 +72,7 @@ memory_1digit page0digit0 (
         .stored_bit(stored_bit[15:12])
     );
 
-    // Page 1 (31:16)
+    // Page 1
     memory_1digit page1digit0 (
         .enable(enable[1]),
         .rst(rst),
@@ -110,7 +105,7 @@ memory_1digit page0digit0 (
         .stored_bit(stored_bit[31:28])
     );
 
-    // Page 2 (47:32)
+    // Page 2
     memory_1digit page2digit0 (
         .enable(enable[2]),
         .rst(rst),
@@ -143,7 +138,7 @@ memory_1digit page0digit0 (
         .stored_bit(stored_bit[47:44])
     );
 
-    // Page 3 (63:48)
+    // Page 3
     memory_1digit page3digit0 (
         .enable(enable[3]),
         .rst(rst),

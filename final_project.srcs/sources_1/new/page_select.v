@@ -22,24 +22,35 @@
 
 module page_select(
     input wire [15:0] sw,
-    input wire clk,
-    input M,
-    input wire [1:0] page_selected,
+    input clk, M, next_page_button, is_not_win_or_lose,
+    input [1:0] max_page,
     output wire [63:0] recall_all_bits_out,
-    output wire [15:0] selected_page_out
+    output wire [15:0] selected_page_out,
+    output wire [1:0] current_page
+    );
+
+    page_button_handler page_button_handler0 (
+        //in
+        .next_page_button(next_page_button),
+        .max_page(max_page),
+        .is_not_win_or_lose(is_not_win_or_lose),
+        .clk (clk),
+        .M(M),
+        //out
+        .current_page(current_page)
     );
 
     wire [15:0] page0, page1, page2, page3;
 
     wire not_ps0, not_ps1;
-    not not0(not_ps0, page_selected[0]);
-    not not1(not_ps1, page_selected[1]);
+    not not0(not_ps0, current_page[0]);
+    not not1(not_ps1, current_page[1]);
 
     wire page0_selected, page1_selected, page2_selected, page3_selected;
     and and0(page0_selected, not_ps1, not_ps0);
-    and and1(page1_selected, not_ps1, page_selected[0]);
-    and and2(page2_selected, page_selected[1], not_ps0);
-    and and3(page3_selected, page_selected[1], page_selected[0]);
+    and and1(page1_selected, not_ps1, current_page[0]);
+    and and2(page2_selected, current_page[1], not_ps0);
+    and and3(page3_selected, current_page[1], current_page[0]);
 
     // Page 0 Register
     dff_en page0_dff0  (.in_D(sw[0]),  .in_CLK(clk), .in_EN(page0_selected), .data_out(page0[0]));
@@ -115,7 +126,7 @@ module page_select(
 
     mux16bit_4to1 mux0 (
         .data_in({page3, page2, page1, page0}),
-        .s(page_selected),
+        .s(current_page),
         .D(selected_page_out)
     );
 

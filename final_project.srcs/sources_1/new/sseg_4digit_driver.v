@@ -9,7 +9,7 @@
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
-// Description: 
+// Description: control of sseg during gameplay (default)
 // 
 // Dependencies: 
 // 
@@ -21,13 +21,21 @@
 
 
 module sseg_4digit_driver(
-    input [15:0] bit_value,
-    input clk,
-    output [6:0] sseg,
+    input [15:0] generated_values, recall_selected_page_out,
+    input clk, M,
+    output [6:0] sseg_out,
     output [3:0] AN
     );
+    
+    wire [15:0] bit_value;
 
-    wire [3:0] sseg_out;
+    mux16bit_2to1 mux0 (
+        .s(M), // 0 = recall, 1 = memorize
+        .data_in({generated_values, recall_selected_page_out}),
+        .D(bit_value)
+    );
+
+    wire [3:0] sseg_out_q;
     wire [1:0] AN_signal;
 
     time_mux time_mux0 (
@@ -37,7 +45,7 @@ module sseg_4digit_driver(
         .digit3 ({bit_value[15], bit_value[14], bit_value[13], bit_value[12]}),
         .clk(clk),
         .sel(AN_signal),
-        .sseg_out(sseg_out)
+        .sseg_out(sseg_out_q)
     );
 
     set_AN set_AN0 (
@@ -46,13 +54,13 @@ module sseg_4digit_driver(
     );
 
     sseg_driver sseg_driver0(
-        .q (sseg_out),
-        .CA (sseg[0]),
-        .CB (sseg[1]),
-        .CC (sseg[2]),
-        .CD (sseg[3]),
-        .CE (sseg[4]),
-        .CF (sseg[5]),
-        .CG (sseg[6])
+        .q (sseg_out_q),
+        .CA (sseg_out[0]),
+        .CB (sseg_out[1]),
+        .CC (sseg_out[2]),
+        .CD (sseg_out[3]),
+        .CE (sseg_out[4]),
+        .CF (sseg_out[5]),
+        .CG (sseg_out[6])
       );
 endmodule
