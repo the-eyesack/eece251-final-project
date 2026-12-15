@@ -1,40 +1,15 @@
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="6224" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="22372" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="14256" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="25076" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="1992" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="19792" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="26708" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="12808" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="29648" HostCore="12" HostMemory="033038872576">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="26712" HostCore="12" HostMemory="033038872576">
+    <Process Command="vivado.bat" Owner="score" Host="THETHINKER" Pid="6344" HostCore="12" HostMemory="033038872576">
     </Process>
 </ProcessHandle>

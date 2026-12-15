@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date             : Mon Dec 14 22:07:19 2026
+| Date             : Mon Dec 14 23:35:13 2026
 | Host             : thethinker running 64-bit major release  (build 9200)
 | Command          : report_power -file main_power_routed.rpt -pb main_power_summary_routed.pb -rpx main_power_routed.rpx
 | Design           : main
@@ -53,13 +53,13 @@ Table of Contents
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
 | Clocks         |     0.001 |        3 |       --- |             --- |
-| Slice Logic    |     0.002 |      981 |       --- |             --- |
-|   LUT as Logic |     0.001 |      225 |     20800 |            1.08 |
+| Slice Logic    |     0.002 |      916 |       --- |             --- |
+|   LUT as Logic |     0.001 |      224 |     20800 |            1.08 |
 |   Register     |    <0.001 |      340 |     41600 |            0.82 |
 |   CARRY4       |    <0.001 |       12 |      8150 |            0.15 |
 |   F7/F8 Muxes  |    <0.001 |       13 |     32600 |            0.04 |
-|   Others       |     0.000 |      340 |       --- |             --- |
-| Signals        |     0.002 |      500 |       --- |             --- |
+|   Others       |     0.000 |      276 |       --- |             --- |
+| Signals        |     0.002 |      499 |       --- |             --- |
 | I/O            |     0.026 |       40 |       106 |           37.74 |
 | Static Power   |     0.072 |          |           |                 |
 | Total          |     0.103 |          |           |                 |
@@ -142,7 +142,7 @@ Table of Contents
 | Name               | Power (W) |
 +--------------------+-----------+
 | main               |     0.031 |
-|   sseg_controller0 |     0.001 |
+|   sseg_controller0 |     0.002 |
 +--------------------+-----------+
 
 

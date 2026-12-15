@@ -32,16 +32,20 @@ module memory_answer_full(
     not not0(inv_current_page[0], current_page[0]);
     not not1(inv_current_page[1], current_page[1]);
 
-    wire [3:0] enable;
+    wire [3:0] enable, en_or_reset;
     // enable page 0-3 storage (translate 2 bit current_page to 1 bit enable)
     and and0 (enable[0], M, inv_current_page[1], inv_current_page[0]);
     and and1 (enable[1], M, inv_current_page[1], current_page[0]);
     and and2 (enable[2], M, current_page[1], inv_current_page[0]);
     and and3 (enable[3], M, current_page[1], current_page[0]);
+    or or0 (en_or_reset[0], rst, enable[0]);
+    or or1 (en_or_reset[1], rst, enable[1]);
+    or or2 (en_or_reset[2], rst, enable[2]);
+    or or3 (en_or_reset[3], rst, enable[3]);
     
     // page 0
     memory_1digit page0digit0 (
-        .enable(enable[0]),
+        .enable(en_or_reset[0]),
         .clk(clk),
         .rst(rst),
         .input_bit(input_bit[3:0]),
@@ -49,7 +53,7 @@ module memory_answer_full(
     );
 
     memory_1digit page0digit1 (
-        .enable(enable[0]),
+        .enable(en_or_reset[0]),
         .clk(clk),
         .rst(rst),
         .input_bit(input_bit[7:4]),
@@ -57,7 +61,7 @@ module memory_answer_full(
     );
 
     memory_1digit page0digit2 (
-        .enable(enable[0]),
+        .enable(en_or_reset[0]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[11:8]),
@@ -65,7 +69,7 @@ module memory_answer_full(
     );
 
     memory_1digit page0digit3 (
-        .enable(enable[0]),
+        .enable(en_or_reset[0]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[15:12]),
@@ -74,7 +78,7 @@ module memory_answer_full(
 
     // Page 1
     memory_1digit page1digit0 (
-        .enable(enable[1]),
+        .enable(en_or_reset[1]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[3:0]),
@@ -82,7 +86,7 @@ module memory_answer_full(
     );
 
     memory_1digit page1digit1 (
-        .enable(enable[1]),
+        .enable(en_or_reset[1]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[7:4]),
@@ -90,7 +94,7 @@ module memory_answer_full(
     );
 
     memory_1digit page1digit2 (
-        .enable(enable[1]),
+        .enable(en_or_reset[1]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[11:8]),
@@ -98,7 +102,7 @@ module memory_answer_full(
     );
 
     memory_1digit page1digit3 (
-        .enable(enable[1]),
+        .enable(en_or_reset[1]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[15:12]),
@@ -107,7 +111,7 @@ module memory_answer_full(
 
     // Page 2
     memory_1digit page2digit0 (
-        .enable(enable[2]),
+        .enable(en_or_reset[2]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[3:0]),
@@ -115,7 +119,7 @@ module memory_answer_full(
     );
 
     memory_1digit page2digit1 (
-        .enable(enable[2]),
+        .enable(en_or_reset[2]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[7:4]),
@@ -123,7 +127,7 @@ module memory_answer_full(
     );
 
     memory_1digit page2digit2 (
-        .enable(enable[2]),
+        .enable(en_or_reset[2]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[11:8]),
@@ -131,7 +135,7 @@ module memory_answer_full(
     );
 
     memory_1digit page2digit3 (
-        .enable(enable[2]),
+        .enable(en_or_reset[2]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[15:12]),
@@ -140,7 +144,7 @@ module memory_answer_full(
 
     // Page 3
     memory_1digit page3digit0 (
-        .enable(enable[3]),
+        .enable (en_or_reset[3]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[3:0]),
@@ -148,7 +152,7 @@ module memory_answer_full(
     );
 
     memory_1digit page3digit1 (
-        .enable(enable[3]),
+        .enable (en_or_reset[3]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[7:4]),
@@ -156,7 +160,7 @@ module memory_answer_full(
     );
 
     memory_1digit page3digit2 (
-        .enable(enable[3]),
+        .enable (en_or_reset[3]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[11:8]),
@@ -164,7 +168,7 @@ module memory_answer_full(
     );
 
     memory_1digit page3digit3 (
-        .enable(enable[3]),
+        .enable (en_or_reset[3]),
         .rst(rst),
         .clk(clk),
         .input_bit(input_bit[15:12]),

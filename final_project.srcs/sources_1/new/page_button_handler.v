@@ -21,12 +21,12 @@
 
 
 module page_button_handler(
-    input next_page_button, clk, M, is_not_win_or_lose,
+    input next_page_button, clk, M, is_not_win_or_lose, rst,
     input [1:0] max_page,
     output wire [1:0] current_page
     );
 
-    wire btn_debounced, not_M;
+    wire btn_debounced, M_or_rst, not_M_or_rst;
 
     debouncer page_debouncer (
         .clk(clk),
@@ -55,17 +55,18 @@ module page_button_handler(
     and and4(d0_right, inv_current_page_0, current_page[1], max_page[1], max_page[0]);
     or or1 (next_page[0], d0_left, d0_middle, d0_right);
 
-    // M = ~rst
-    wire [1:0] ff_input;
-    and and5 (ff_input[0], next_page[0], not_M);
-    and and6 (ff_input[1], next_page[1], not_M);
+    // M or rst resets current_page to 0
+    or or_m_rst (M_or_rst, M, rst);
+    not not2 (not_M_or_rst, M_or_rst);
 
-    not not2 (not_M, M);
+    wire [1:0] ff_input;
+    and and5 (ff_input[0], next_page[0], not_M_or_rst);
+    and and6 (ff_input[1], next_page[1], not_M_or_rst);
 
     wire valid_next_page;
     
-    and and7 (valid_next_page, btn_debounced, not_M, is_not_win_or_lose);
-    or or2 (ff_en, valid_next_page, M);
+    and and7 (valid_next_page, btn_debounced, not_M_or_rst, is_not_win_or_lose);
+    or or2 (ff_en, valid_next_page, M_or_rst);
 
     dff_en page_ff0 (
         .in_D(ff_input[0]),

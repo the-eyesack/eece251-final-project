@@ -113,6 +113,7 @@ module main(
         .max_page(max_page),
         .is_not_win_or_lose(is_not_win_or_lose),
         .sw(sw),
+        .rst (rst),
         .clk(clk),
         .M(M),
         //out

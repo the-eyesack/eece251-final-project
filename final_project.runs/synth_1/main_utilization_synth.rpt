@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-| Date         : Mon Dec 14 22:05:42 2026
+| Date         : Mon Dec 14 23:34:14 2026
 | Host         : thethinker running 64-bit major release  (build 9200)
 | Command      : report_utilization -file main_utilization_synth.rpt -pb main_utilization_synth.pb
 | Design       : main
@@ -31,8 +31,8 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*             |  230 |     0 |          0 |     20800 |  1.11 |
-|   LUT as Logic          |  230 |     0 |          0 |     20800 |  1.11 |
+| Slice LUTs*             |  227 |     0 |          0 |     20800 |  1.09 |
+|   LUT as Logic          |  227 |     0 |          0 |     20800 |  1.09 |
 |   LUT as Memory         |    0 |     0 |          0 |      9600 |  0.00 |
 | Slice Registers         |  340 |     0 |          0 |     41600 |  0.82 |
 |   Register as Flip Flop |  340 |     0 |          0 |     41600 |  0.82 |
@@ -153,10 +153,10 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
 | FDRE     |  340 |        Flop & Latch |
-| LUT6     |   60 |                 LUT |
-| LUT4     |   56 |                 LUT |
+| LUT6     |   57 |                 LUT |
+| LUT4     |   55 |                 LUT |
+| LUT5     |   51 |                 LUT |
 | LUT3     |   49 |                 LUT |
-| LUT5     |   48 |                 LUT |
 | LUT1     |   43 |                 LUT |
 | OBUF     |   20 |                  IO |
 | LUT2     |   20 |                 LUT |
