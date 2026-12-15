@@ -36,15 +36,15 @@ module clk_driven_state_update(
         .clk_signal(clk_signal)
     );
 
-    // rising edge detector
-    wire clk_signal_delayed, not_clk_signal_delayed, rising_edge;
+    // falling edge detector
+    wire clk_signal_delayed, not_clk_signal, falling_edge;
     dff edge_dff (
         .in_D(clk_signal),
         .in_CLK(clk),
         .data_out(clk_signal_delayed)
     );
-    not not1 (not_clk_signal_delayed, clk_signal_delayed);
-    and and0 (rising_edge, clk_signal, not_clk_signal_delayed);
+    not not1 (not_clk_signal, clk_signal);
+    and and0 (falling_edge, clk_signal_delayed, not_clk_signal);
 
-    and and1 (update_game_state, rising_edge, M);
+    and and1 (update_game_state, falling_edge, M);
 endmodule

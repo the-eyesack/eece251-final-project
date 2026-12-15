@@ -3,8 +3,8 @@
 # SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
 # IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
 # SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
-# Start of session at: Mon Dec 14 21:56:12 2026
-# Process ID         : 8976
+# Start of session at: Mon Dec 14 22:04:16 2026
+# Process ID         : 23024
 # Current directory  : C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.runs/synth_1
 # Command line       : vivado.exe -log main.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source main.tcl
 # Log file           : C:/Users/score/Documents/Wormhole/200 Academics/EECE 251/final_project/final_project.runs/synth_1/main.vds
@@ -19,6 +19,6 @@
 # Host memory        : 33038 MB
 # Swap memory        : 2281 MB
 # Total Virtual      : 35320 MB
-# Available Virtual  : 13843 MB
+# Available Virtual  : 13469 MB
 #-----------------------------------------------------------
 source main.tcl -notrace
