@@ -30,7 +30,7 @@ module clk_driven_state_update(
 
 
     wire clk_signal;
-    clock_0point2 clock(
+    clock_2second clock(
         .clk(clk),
         .rst(not_M),
         .clk_signal(clk_signal)

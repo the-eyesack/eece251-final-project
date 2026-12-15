@@ -3,9 +3,9 @@
 // Company: 
 // Engineer: 
 // 
-// Create Date: 12/07/2026 03:50:39 PM
+// Create Date: 12/14/2026 08:35:02 PM
 // Design Name: 
-// Module Name: clock_0point2
+// Module Name: clock_2second
 // Project Name: 
 // Target Devices: 
 // Tool Versions: 
@@ -20,7 +20,8 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 // 0.5Hz clock (2 second period)
-module clock_0point2(
+
+module clock_2second(
     input clk, rst,
     output clk_signal
     );
@@ -73,5 +74,4 @@ module clock_0point2(
         .reset (rst),
         .Q (clk_signal)   
     );
-    
 endmodule
